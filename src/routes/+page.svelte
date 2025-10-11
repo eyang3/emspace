@@ -1,32 +1,23 @@
 <script lang="ts">
     import ImageGrid from "$lib/ImageGrid.svelte";
-    import ProfileMenu from "$lib/ProfileMenu.svelte";
 
     let images: string[] = Array(12).fill(
         "https://via.placeholder.com/150x100",
     ); // Placeholder images with adjusted dimensions
+    let number = $state();
 
-    let menuOpen = false;
-    const menuItems = ["Profile", "Account", "History", "DMs", "Logout"];
-
-    function toggleMenu() {
-        menuOpen = !menuOpen;
-    }
-
-    function closeMenu() {
-        console.log("triggered");
-        menuOpen = false;
-    }
-
-    function onMenuSelect(e: CustomEvent) {
-        const item = e.detail.item as string;
-        menuOpen = false;
-        // TODO: wire menu actions
-        console.log("menu select", item);
+    async function roll() {
+        const response = await fetch("/roll");
+        number = await response.json();
     }
 </script>
 
 <div class="page-layout">
+    <button onclick={roll}>Roll the dice</button>
+
+    {#if number !== undefined}
+        <p>You rolled a {number}</p>
+    {/if}
     <aside class="side-column">
         <div class="large-image-placeholder">
             <!-- Optional: Add an image here if needed, e.g., <img src="https://via.placeholder.com/200x150" alt="Large Placeholder"> -->
@@ -55,42 +46,21 @@
                         <circle cx="11" cy="11" r="8"></circle>
                         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                     </svg>
-                    <input
-                        type="text"
-                        placeholder="Search"
-                        aria-label="Search images"
-                    />
+                    <input type="text" placeholder="Search" />
                 </div>
-                <div style="position:relative;">
-                    <div
-                        class="profile-icon profile-trigger"
-                        role="button"
-                        tabindex="0"
-                        aria-haspopup="true"
-                        aria-label="Account"
-                        on:click={toggleMenu}
-                        on:keydown={(e) => e.key === "Enter" && toggleMenu()}
-                        on:blur={closeMenu}
+                <div class="profile-icon">
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
                     >
-                        <svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="2"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                        >
-                            <path
-                                d="M5.52 19c.64-2.2 1.84-3.58 3.32-4.33C10.15 13.9 12 13 12 13s1.85.9 3.16 1.67c1.48.75 2.68 2.13 3.32 4.33M12 6a3 3 0 100 6 3 3 0 000-6z"
-                            ></path>
-                        </svg>
-                    </div>
-                    <ProfileMenu
-                        open={menuOpen}
-                        items={menuItems}
-                        on:close={closeMenu}
-                        on:select={onMenuSelect}
-                    />
+                        <path
+                            d="M5.52 19c.64-2.2 1.84-3.58 3.32-4.33C10.15 13.9 12 13 12 13s1.85.9 3.16 1.67c1.48.75 2.68 2.13 3.32 4.33M12 6a3 3 0 100 6 3 3 0 000-6z"
+                        ></path>
+                    </svg>
                 </div>
             </div>
         </div>
@@ -254,19 +224,6 @@
         background-color: #dcdcdc;
     }
 
-    /* focus styles */
-    .search-bar input:focus {
-        outline: none;
-        box-shadow: 0 0 0 3px rgba(0, 120, 212, 0.12);
-        border-radius: 4px;
-    }
-
-    .profile-icon:focus {
-        outline: none;
-        box-shadow: 0 0 0 3px rgba(0, 120, 212, 0.12);
-        border-radius: 50%;
-    }
-
     /* Mobile layout: stack columns vertically */
     @media (max-width: 760px) {
         .page-layout {
@@ -298,10 +255,6 @@
             width: 100%;
             display: flex;
             justify-content: flex-end;
-            position: sticky;
-            bottom: 12px; /* keep it visible above the viewport edge */
-            z-index: 20;
-            background: transparent;
         }
 
         .main-column {
