@@ -29,13 +29,13 @@
     }
 
     onMount(() => {
-        // document.addEventListener("click", onDocumentClick);
-        // document.addEventListener("keydown", handleKey);
+        document.addEventListener("click", onDocumentClick);
+        document.addEventListener("keydown", handleKey);
     });
 
     onDestroy(() => {
-        // document.removeEventListener("click", onDocumentClick);
-        // document.removeEventListener("keydown", handleKey);
+        document.removeEventListener("click", onDocumentClick);
+        document.removeEventListener("keydown", handleKey);
     });
 </script>
 
