@@ -11,6 +11,7 @@
     async function roll() {
         const response = await fetch("/roll");
         number = await response.json();
+        // number = 12;
     }
     let menuOpen = $state(false);
     const menuItems = ["Profile", "Account", "History", "DMs", "Logout"];
@@ -40,9 +41,10 @@
         <div class="side-spacer"></div>
 
         <div class="side-bottom">
-            <button class="create-button">Create</button>
+            <button class="create-button" onclick={roll}>Create</button>
         </div>
     </aside>
+    <p>Roll result: {number}</p>
 
     <main class="main-column">
         <div class="header-section">
@@ -61,7 +63,7 @@
                         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                     </svg>
 
-                    <input type="text" placeholder="Search" />
+                    <input type="text" placeholder="Search" onchange={roll} />
                 </div>
                 <div style="position:relative;">
                     <div
