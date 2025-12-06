@@ -1,6 +1,7 @@
 <script lang="ts">
     import ImageGrid from "$lib/ImageGrid.svelte";
     import ProfileMenu from "$lib/ProfileMenu.svelte";
+    import CreateEvent from "$lib/CreateEvent.svelte";
     import { blur } from "svelte/transition";
 
     let images: string[] = Array(12).fill(
@@ -40,9 +41,8 @@
 
         <div class="side-spacer"></div>
 
-        <div class="side-bottom">
-            <button class="create-button" onclick={roll}>Create</button>
-        </div>
+        <div class="side-bottom"></div>
+        <CreateEvent on:createEvent={() => (showCreateEventPopup = false)} />
     </aside>
     <p>Roll result: {number}</p>
 
@@ -240,23 +240,6 @@
     }
 
     /* image grid styles moved to src/lib/ImageGrid.svelte */
-
-    .create-button {
-        padding: 10px 12px;
-        background-color: var(--button-bg);
-        border: 1px solid var(--button-border);
-        border-radius: 5px;
-        cursor: pointer;
-        font-size: 14px;
-        color: var(--text-color);
-        outline: none;
-        transition: background-color 0.2s;
-        width: 100%;
-    }
-
-    .create-button:hover {
-        background-color: #dcdcdc;
-    }
 
     /* Mobile layout: stack columns vertically */
     @media (max-width: 760px) {
