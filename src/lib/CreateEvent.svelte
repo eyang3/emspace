@@ -6,7 +6,7 @@
     let image = null;
     let description = "";
     let peopleLimit = "";
-    let coverCharge = "";
+    let coverCharge = 0;
     let venmoLink = "";
 
     function handleSubmit() {
@@ -26,8 +26,15 @@
         image = null;
         description = "";
         peopleLimit = "";
-        coverCharge = "";
+        coverCharge = 0;
         venmoLink = "";
+    }
+
+    $effect: {
+        if (coverCharge && !isNaN(coverCharge)) {
+            coverCharge = parseFloat(coverCharge).toFixed(2);
+            coverCharge = `$${coverCharge}`;
+        }
     }
 </script>
 
